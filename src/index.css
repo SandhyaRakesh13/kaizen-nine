@@ -1,0 +1,79 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Nunito', ui-rounded, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --color-paper: #fdf9f3;
+  --color-ink: #2d2a32;
+  --color-muted: #7a7480;
+  --color-line: #ece4d8;
+  --color-berry: #9b2d4a;
+  --color-berry-dark: #7c2139;
+
+  --color-k-pink: #fbd3e0;
+  --color-k-pink-edge: #f2a7bf;
+  --color-k-yellow: #f8eeb4;
+  --color-k-yellow-edge: #e8d46a;
+  --color-k-blue: #cfe0f6;
+  --color-k-blue-edge: #94b8e6;
+  --color-k-lavender: #ddd3f3;
+  --color-k-lavender-edge: #b3a1e3;
+  --color-k-peach: #fdd5b5;
+  --color-k-peach-edge: #f3ab73;
+  --color-k-green: #d3e7c8;
+  --color-k-green-edge: #9fca88;
+  --color-k-rose: #f5c6c3;
+  --color-k-rose-edge: #e48f89;
+  --color-k-teal: #bfe5e0;
+  --color-k-teal-edge: #7cc9bf;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(to right, rgb(236 228 216 / 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(236 228 216 / 0.45) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.editable:empty::before {
+  content: attr(data-placeholder);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.mandala-cell-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
+
+.mandala-cell-text,
+.editable {
+  overflow-wrap: break-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+@media print {
+  body {
+    background: white !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
