@@ -88,6 +88,18 @@ export async function toggleCheckIn(chartId: string, cellId: string, date = toDa
   touched()
 }
 
+/** Unlike toggleCheckIn, safe to call when the user only ever means "yes, I did it". */
+export async function setCheckIn(chartId: string, cellId: string, on: boolean, date = toDateKey()) {
+  await db.transaction('rw', db.checkins, async () => {
+    const existing = (await db.checkins.where('[chartId+cellId]').equals([chartId, cellId]).toArray()).find(
+      (c) => c.date === date && !c.deleted,
+    )
+    if (on && !existing) await db.checkins.put(stamp({ id: newId(), chartId, cellId, date, updatedAt: nowIso() } as CheckIn))
+    if (!on && existing) await db.checkins.put(stamp({ ...existing, deleted: true }))
+  })
+  touched()
+}
+
 export async function createSnapshot(chart: Chart, label: string, auto = false) {
   const { dirty: _dirty, ...data } = chart
   const row: Snapshot = { id: newId(), chartId: chart.id, label, createdAt: nowIso(), data: data as Chart, auto, updatedAt: nowIso() }
